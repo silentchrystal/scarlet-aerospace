@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCARLET AEROSPACE TECHNOLOGIES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bone:#FDFAF3;
+    --basalt:#0B0B0A;
+    --crimson:#7A0D16;
+    --crimson-deep:#4E0810;
+    --crimson-bright:#A3151F;
+    --fg:#FDFAF3;
+    --fg-2:#C3BEB5;
+    --fg-3:#8A857C;
+    --hairline:rgba(253,250,243,.14);
+    --hairline-strong:rgba(253,250,243,.28);
+    --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+    --sans:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+    --brand-font:"Segoe UI",system-ui,-apple-system,sans-serif;
+    --futuristic:"Orbitron",var(--sans);
+    --pad:clamp(22px,4vw,64px);
+    --module:96px;
+    --grid-line:rgba(253,250,243,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--basalt);scroll-behavior:smooth}
+  body{
+    background:var(--basalt);
+    color:var(--fg);
+    font-family:var(--sans);
+    line-height:1.55;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(to right,var(--grid-line) 1px,transparent 1px),
+      linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);
+    background-size:var(--module) var(--module);
+  }
+
+  .topfade{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    background:linear-gradient(
+      180deg,
+      var(--crimson) 0%,
+      rgba(122,13,22,.92) 34%,
+      rgba(122,13,22,.52) 66%,
+      rgba(122,13,22,.14) 88%,
+      rgba(122,13,22,0) 100%
+    );
+    padding-bottom:54px;
+    pointer-events:none;
+  }
+  .topfade .barnav{pointer-events:auto}
+
+  .barnav{
+    position:relative;
+    z-index:100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:24px;
+    padding:16px var(--pad) 18px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-decoration:none;
+    color:var(--bone);
+    cursor:pointer;
+    min-width:0;
+  }
+  .logo-slot{
+    width:50px;
+    height:50px;
+    flex:0 0 50px;
+    display:grid;
+    place-items:center;
+    background:var(--crimson-deep);
+    border:1px solid rgba(253,250,243,.34);
+    border-radius:8px;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,.38);
+  }
+  .logo-slot img{width:100%;height:100%;object-fit:contain;display:block}
+  .brand-name{
+    font-family:var(--brand-font);
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.03em;
+    color:var(--bone);
+    white-space:nowrap;
+    text-transform:uppercase;
+  }
+
+  .links{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px)}
+  .links a{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--bone);
+    text-decoration:none;
+    cursor:pointer;
+    position:relative;
+    padding:6px 2px;
+    white-space:nowrap;
+    transition:color .18s ease;
+  }
+  .links a:hover{color:#FFD8DB}
+  .links a.active{color:#fff}
+
+  .nav-cta,
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    font-family:var(--mono);
+    font-weight:500;
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--bone);
+    background:transparent;
+    border:1px solid rgba(253,250,243,.58);
+    padding:12px 20px;
+    text-decoration:none;
+    cursor:pointer;
+    white-space:nowrap;
+    transition:background .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .nav-cta:hover,
+  .btn:hover{
+    background:var(--bone);
+    color:var(--crimson-deep);
+    border-color:var(--bone);
+  }
+  .btn .lbl{position:relative;display:inline-block}
+  .btn.solid{
+    background:var(--bone);
+    color:var(--crimson-deep);
+    border-color:var(--bone);
+  }
+  .btn.solid:hover{
+    background:transparent;
+    color:var(--bone);
+    border-color:var(--bone);
+  }
+
+  .navtoggle{
+    display:none;
+    width:34px;height:34px;
+    background:none;border:0;cursor:pointer;
+    position:relative;
+    margin-left:auto;
+  }
+  .navtoggle i{
+    position:absolute;
+    left:6px;right:6px;
+    height:2px;
+    background:var(--bone);
+    transition:transform .25s ease,opacity .2s ease;
+  }
+  .navtoggle i:nth-child(1){top:11px}
+  .navtoggle i:nth-child(2){top:21px}
+  body.menu-open .navtoggle i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+  body.menu-open .navtoggle i:nth-child(2){transform:translateY(-5px) rotate(-45deg)}
+
+  .navmenu{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:99;
+    background:rgba(11,11,10,.97);
+    backdrop-filter:blur(8px);
+    padding:110px var(--pad) 40px;
+    flex-direction:column;
+    gap:8px;
+  }
+  body.menu-open .navmenu{display:flex}
+  body.menu-open{overflow:hidden}
+  .navmenu a{
+    font-family:var(--sans);
+    font-size:clamp(30px,9vw,54px);
+    letter-spacing:-.02em;
+    color:var(--bone);
+    text-decoration:none;
+    padding:10px 0;
+    border-bottom:1px solid var(--hairline);
+    cursor:pointer;
+    transition:color .16s ease;
+  }
+  .navmenu a:hover{color:#FFD8DB}
+
+  main, section, footer{position:relative;z-index:1}
+  .page{display:none}
+  .page.active{display:block}
+
+  .wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+  .kick{
+    font-family:var(--mono);
+    font-size:10.5px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--fg-3);
+    display:block;
+    margin-bottom:14px;
+  }
+  .kick .dot{
+    display:inline-block;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--crimson-bright);
+    margin-right:9px;
+    vertical-align:1px;
+  }
+
+  .redact-h{
+    position:relative;
+    display:inline-block;
+    width:fit-content;
+    max-width:100%;
+    isolation:isolate;
+    font-family:var(--brand-font);
+    font-weight:600;
+    color:var(--bone);
+  }
+  .redact-h .ink{display:inline-block;position:relative;z-index:0}
+  .redact-h .redact{
+    position:absolute;
+    top:.09em;bottom:.06em;left:-.04em;right:-.04em;
+    background:var(--crimson);
+    transform-origin:right center;
+    transform:scaleX(1);
+    pointer-events:none;
+    z-index:1;
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .redact-h.go .redact{
+      transform:scaleX(0);
+      transition:transform .56s steps(6,end) .08s;
+    }
+  }
+  @media (prefers-reduced-motion:reduce){
+    .redact-h .redact{display:none}
+  }
+
+  /* HERO */
+  .hero-panel{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    min-height:100svh;
+    background:var(--basalt);
+    overflow:hidden;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+  }
+  .hero-panel .hero-media{position:absolute;inset:0;z-index:0}
+  .hero-panel .hero-media img.hero-still{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    object-position:center 42%;
+    display:block;
+    z-index:0;
+  }
+  .hero-panel .hero-media video.hero-video{
+    position:absolute;inset:0;
+    width:100%;height:100%;
+    object-fit:cover;
+    object-position:center 42%;
+    display:block;
+    z-index:1;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity 900ms ease;
+  }
+  .hero-panel .hero-media video.hero-video.on{opacity:1}
+  .hero-panel .hero-media::after{
+    content:"";
+    position:absolute;inset:0;z-index:2;
+    background:
+      linear-gradient(to top,rgba(8,6,4,.94) 0%,rgba(8,6,4,.50) 36%,rgba(8,6,4,.10) 64%,rgba(8,6,4,.20) 100%),
+      linear-gradient(to bottom,rgba(78,8,16,.26) 0%,rgba(78,8,16,0) 40%);
+  }
+  .hero-panel .hero-body{
+    position:relative;
+    z-index:3;
+    padding:clamp(28px,5vh,64px) var(--pad) clamp(46px,7vh,84px);
+    width:100%;
+    max-width:1320px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .hero-panel h1{
+    font-family:var(--futuristic);
+    font-weight:700;
+    font-size:clamp(20px,3.4vw,54px);
+    line-height:1;
+    letter-spacing:.06em;
+    color:#FFFFFF;
+    text-transform:uppercase;
+    white-space:nowrap;
+    margin:0 auto;
+    text-shadow:0 2px 24px rgba(0,0,0,.55);
+  }
+  .hero-codes{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:clamp(12px,2vw,32px);
+    margin-top:clamp(18px,3vh,32px);
+    font-family:var(--mono);
+    font-size:clamp(9.5px,.9vw,12px);
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:rgba(253,250,243,.82);
+  }
+  .hero-codes span b{color:#fff;font-weight:600}
+
+  /* MISSION (Centered) */
+  .mission-block{padding:clamp(70px,11vh,150px) 0 clamp(36px,5vh,72px)}
+  .mission-inner{max-width:980px;margin:0 auto;text-align:center}
+  .mission-inner .kick{margin-bottom:24px}
+  .mission-inner p{
+    font-family:var(--brand-font);
+    font-weight:400;
+    font-size:clamp(21px,2.5vw,38px);
+    line-height:1.3;
+    letter-spacing:-.015em;
+    color:var(--bone);
+    text-wrap:balance;
+  }
+
+  .loc-seamless{
+    display:flex;
+    justify-content:center;
+    padding:0 var(--pad) clamp(72px,10vh,130px);
+  }
+  .loc-inline{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    font-family:var(--brand-font);
+    font-weight:600;
+    font-size:clamp(20px,2.2vw,32px);
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--fg-2);
+  }
+  .loc-inline .pin{width:clamp(20px,2vw,28px);height:clamp(20px,2vw,28px);color:var(--crimson-bright);flex:0 0 auto;display:block}
+  .loc-inline .pin svg{width:100%;height:100%;display:block}
+  .loc-inline b{color:var(--bone);font-weight:700}
+
+  /* CLOSING BAND (Centered) */
+  .closing-band{
+    position:relative;border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);
+    overflow:hidden;min-height:clamp(320px,48vh,520px);display:flex;align-items:center;
+  }
+  .closing-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+  .closing-band::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(90deg,rgba(8,6,4,.90) 0%,rgba(8,6,4,.58) 45%,rgba(8,6,4,.22) 100%);
+    z-index:1;
+  }
+  .closing-band .wrap{
+    position:relative;z-index:2;width:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;gap:24px;
+  }
+  .closing-band h2{
+    font-family:var(--brand-font);font-weight:600;
+    font-size:clamp(28px,3.8vw,54px);line-height:1.0;letter-spacing:-.035em;color:var(--bone);
+  }
+  .closing-band .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+
+  .sec{padding:clamp(72px,10vh,120px) 0}
+
+  /* Page hero */
+  .page-hero{
+    position:relative;height:clamp(260px,42vh,440px);overflow:hidden;
+    border-bottom:1px solid var(--hairline);
+    display:flex;align-items:flex-end;
+  }
+  .page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 45%;z-index:0}
+  .page-hero::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(to top,rgba(8,6,4,.90) 0%,rgba(8,6,4,.36) 55%,rgba(8,6,4,.10) 100%);
+  }
+  .page-hero .wrap{
+    position:relative;z-index:2;width:100%;
+    padding-bottom:clamp(24px,4vh,48px);
+    display:flex;
+    justify-content:flex-start;
+    text-align:left;
+  }
+  .page-hero.center .wrap{
+    justify-content:center;
+    text-align:center;
+  }
+  .page-hero h2{
+    font-family:var(--brand-font);font-weight:600;
+    font-size:clamp(34px,5vw,72px);line-height:.98;letter-spacing:-.035em;color:var(--bone);
+  }
+
+  .sec-head{max-width:80ch;margin-bottom:clamp(34px,5vh,60px);text-align:left}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head h2{
+    font-family:var(--brand-font);font-weight:600;
+    font-size:clamp(30px,4.2vw,58px);line-height:1.0;letter-spacing:-.036em;color:var(--bone);
+    margin-bottom:18px;
+  }
+  .sec-head p{
+    font-size:clamp(15.5px,1.25vw,19px);
+    line-height:1.65;
+    color:var(--fg-2);
+    max-width:70ch;
+  }
+  .sec-head.center p{margin-left:auto;margin-right:auto}
+
+  /* Accolades + HUBZone logo (no backlighting / no box) */
+  .accolades-wrap{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:clamp(24px,4vw,64px);
+    align-items:center;
+    margin-top:28px;
+    border-top:1px solid var(--hairline);
+    padding-top:20px;
+    max-width:860px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+  .accolades{
+    border-top:none;
+    max-width:none;
+    margin-top:0;
+    width:100%;
+  }
+  .accolades .acc{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:12px 0;
+    border-bottom:1px solid var(--hairline);
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--bone);
+  }
+  .accolades .acc:last-child{border-bottom:0}
+  .accolades .acc .mark{
+    width:7px;height:7px;
+    background:var(--crimson-bright);
+    flex:0 0 7px;
+    display:inline-block;
+  }
+  .accolades .acc.primary{color:#fff;font-weight:600}
+
+  .hubzone-badge{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 auto;
+  }
+  .hubzone-badge img{
+    display:block;
+    max-width:220px;
+    width:clamp(140px,16vw,220px);
+    height:auto;
+    object-fit:contain;
+  }
+
+  .cap-list{display:grid;gap:clamp(18px,2vw,28px)}
+  .cap-row{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,3vw,48px);
+    align-items:stretch;border:1px solid var(--hairline);
+    background:rgba(253,250,243,.02);overflow:hidden;
+  }
+  .cap-row .cap-tx{padding:clamp(24px,3vw,42px);display:flex;flex-direction:column;justify-content:center}
+  .cap-row.rev .cap-tx{order:2}
+  .cap-row.rev .cap-media{order:1}
+  .cap-row h3{font-family:var(--brand-font);font-weight:600;font-size:clamp(24px,2.4vw,34px);line-height:1.06;letter-spacing:-.026em;margin-bottom:14px}
+  .cap-row p{font-size:15.5px;line-height:1.62;color:var(--fg-2);max-width:58ch}
+  .cap-row .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .cap-media{position:relative;min-height:240px;background:var(--basalt)}
+  .cap-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .chip{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--bone);border:1px solid var(--hairline-strong);border-radius:100px;
+    padding:8px 14px;line-height:1;display:inline-block;
+  }
+
+  .diff-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+    border-top:1px solid var(--hairline);border-left:1px solid var(--hairline);
+  }
+  .diff-item{
+    padding:clamp(22px,2.4vw,32px);
+    border-right:1px solid var(--hairline);border-bottom:1px solid var(--hairline);
+    display:flex;flex-direction:column;gap:10px;min-height:180px;
+    background:rgba(253,250,243,.015);transition:background .2s ease;
+  }
+  .diff-item:hover{background:rgba(122,13,22,.20)}
+  .diff-item .num{font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:var(--crimson-bright);text-transform:uppercase}
+  .diff-item h4{font-family:var(--brand-font);font-weight:600;font-size:clamp(18px,1.7vw,23px);line-height:1.1;letter-spacing:-.022em;color:var(--bone)}
+  .diff-item p{font-size:14.5px;line-height:1.58;color:var(--fg-2)}
+
+  .img-duo{
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1vw,14px);margin-top:clamp(40px,6vh,72px);
+  }
+  .img-duo .tile{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--hairline)}
+  .img-duo .tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .img-duo .tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,6,4,.72),rgba(8,6,4,0) 60%)}
+  .img-duo .tile .cap{
+    position:absolute;left:18px;bottom:16px;z-index:2;
+    font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--bone);
+  }
+
+  /* NAICS */
+  .naics-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:22px}
+  .naics-search{
+    display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--hairline-strong);
+    padding-bottom:8px;min-width:min(100%,320px);
+  }
+  .naics-search input{
+    flex:1;background:none;border:0;outline:none;color:var(--bone);
+    font-family:var(--mono);font-size:13px;letter-spacing:.06em;padding:4px 0;
+  }
+  .naics-search input::placeholder{color:var(--fg-3)}
+  .naics-search svg{width:16px;height:16px;color:var(--fg-3);flex:0 0 16px}
+  .naics-count{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg-3)}
+  .naics-table{width:100%;border-collapse:collapse}
+  .naics-table thead th{
+    text-align:left;font-family:var(--mono);font-size:10px;font-weight:500;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--fg-3);
+    padding:0 16px 12px 0;border-bottom:1px solid var(--hairline-strong);
+  }
+  .naics-table tbody tr{border-bottom:1px solid var(--hairline);transition:background .18s ease}
+  .naics-table tbody tr:hover{background:rgba(122,13,22,.20)}
+  .naics-table td{padding:18px 16px 18px 0;vertical-align:top;font-size:14.5px;color:var(--fg-2);line-height:1.55}
+  .naics-table td.code{
+    font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.06em;
+    color:var(--bone);white-space:nowrap;width:120px;
+  }
+  .naics-table td.title{color:var(--bone);font-weight:500;width:34%;font-size:15.5px}
+  .naics-table .primary-tag{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--crimson-deep);background:var(--bone);padding:3px 7px;border-radius:3px;
+    margin-left:8px;vertical-align:2px;white-space:nowrap;
+  }
+  .naics-note{margin-top:26px;font-size:14px;line-height:1.65;color:var(--fg-3);max-width:82ch}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(32px,5vw,80px);align-items:start}
+  .contact-direct{display:grid;gap:24px}
+  .direct-block{border:1px solid var(--hairline);background:rgba(253,250,243,.02);padding:clamp(22px,2.8vw,34px)}
+  .direct-block .k{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg-3);display:block;margin-bottom:10px}
+  .direct-block .v{font-family:var(--brand-font);font-weight:600;font-size:clamp(18px,1.8vw,25px);letter-spacing:.01em;line-height:1.25;color:var(--bone);word-break:break-word}
+  .direct-block .v a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(163,21,31,.7);transition:color .16s ease,border-color .16s ease}
+  .direct-block .v a:hover{color:#FFD8DB;border-color:#FFD8DB}
+  .direct-note{font-size:14.5px;line-height:1.6;color:var(--fg-2);margin-top:10px}
+  .contact-side{display:grid;gap:16px}
+  .contact-photo{position:relative;border:1px solid var(--hairline);overflow:hidden;aspect-ratio:16/10}
+  .contact-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .contact-info{border:1px solid var(--hairline);background:rgba(253,250,243,.02);padding:clamp(24px,3vw,38px);display:grid;gap:22px}
+  .ci-block .k{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-3);display:block;margin-bottom:7px}
+  .ci-block .v{font-size:16px;color:var(--bone);line-height:1.5;word-break:break-word}
+
+  .legal-page{padding:clamp(72px,10vh,120px) 0}
+  .legal-body{max-width:86ch}
+  .legal-body h3{
+    font-family:var(--brand-font);font-weight:600;
+    font-size:clamp(19px,1.7vw,24px);letter-spacing:-.018em;line-height:1.2;
+    color:var(--bone);margin:clamp(30px,4vh,44px) 0 12px;
+  }
+  .legal-body h3:first-child{margin-top:0}
+  .legal-body p{font-size:15px;line-height:1.68;color:var(--fg-2);margin-bottom:14px}
+  .legal-body ul{margin:0 0 16px 20px;padding:0}
+  .legal-body li{font-size:15px;line-height:1.68;color:var(--fg-2);margin-bottom:8px}
+  .legal-meta{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--fg-3);margin-bottom:28px;
+  }
+
+  /* Footer */
+  footer.footer{
+    position:relative;z-index:1;margin-top:clamp(56px,9vh,110px);
+    border-top:1px solid var(--hairline-strong);
+    background:linear-gradient(180deg,rgba(122,13,22,.20),rgba(11,11,10,.6));
+    padding:clamp(44px,6vh,74px) 0 26px;
+  }
+  .foot-top{
+    display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;
+    gap:clamp(24px,3vw,48px);
+    padding-bottom:clamp(32px,4.5vh,50px);border-bottom:1px solid var(--hairline);
+    align-items:start;
+  }
+  .foot-brand{display:flex;flex-direction:column;gap:0}
+  .foot-brand .fb-lock{display:flex;align-items:center;gap:12px}
+  .foot-brand .logo-slot{width:42px;height:42px;flex:0 0 42px;border-radius:8px}
+  .foot-brand .fb-name{
+    font-family:var(--brand-font);font-weight:700;font-size:13.5px;color:var(--bone);
+    letter-spacing:.03em;line-height:1.2;text-transform:uppercase;
+  }
+  .foot-col h5{
+    font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fg-3);margin-bottom:14px;
+  }
+  .foot-col a{
+    display:block;font-size:14px;color:var(--fg-2);text-decoration:none;
+    padding:5px 0;cursor:pointer;transition:color .16s ease;
+  }
+  .foot-col a:hover{color:var(--bone)}
+  .foot-legal{padding-top:24px;display:grid;gap:18px}
+  .legal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,44px)}
+  .legal-block h6{
+    font-family:var(--mono);font-size:9.5px;font-weight:500;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fg-3);margin-bottom:10px;
+  }
+  .legal-block p{font-size:12.5px;line-height:1.65;color:var(--fg-3)}
+  .legal-block p b{color:var(--fg-2);font-weight:500}
+  .legal-bar{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;
+    padding-top:20px;border-top:1px solid var(--hairline);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--fg-3);
+  }
+  .legal-bar .links-inline{display:flex;gap:20px;flex-wrap:wrap}
+  .legal-bar a{color:var(--fg-3);text-decoration:none;cursor:pointer}
+  .legal-bar a:hover{color:var(--bone)}
+
+  @media (max-width:1080px){
+    .diff-grid{grid-template-columns:1fr 1fr}
+    .foot-top{grid-template-columns:1fr 1fr}
+    .legal-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:900px){
+    .links,.nav-cta{display:none}
+    .navtoggle{display:block}
+    .contact-grid{grid-template-columns:1fr}
+    .cap-row{grid-template-columns:1fr}
+    .cap-row.rev .cap-tx{order:0}
+    .cap-row.rev .cap-media{order:0}
+    .img-duo{grid-template-columns:1fr}
+    .accolades-wrap{grid-template-columns:1fr}
+    .hubzone-badge{justify-content:flex-start}
+  }
+  @media (max-width:720px){
+    .hero-panel h1{white-space:normal;font-size:clamp(18px,5.6vw,34px)}
+  }
+  @media (max-width:640px){
+    :root{--module:64px}
+    .diff-grid{grid-template-columns:1fr}
+    .foot-top{grid-template-columns:1fr}
+    .brand-name{font-size:12.5px}
+    .naics-table thead{display:none}
+    .naics-table tbody tr{display:grid;gap:6px;padding:16px 0}
+    .naics-table td{padding:0}
+    .naics-table td.code,.naics-table td.title{width:auto}
+  }
+</style>
+</head>
+<body>
+
+  <div class="topfade">
+    <header class="barnav">
+      <a class="brand" data-nav="home" aria-label="Scarlet Aerospace Technologies — Home">
+        <span class="logo-slot">
+          <img src="images/logo.jpg" alt="Scarlet Aerospace Technologies logo">
+        </span>
+        <span class="brand-name">Scarlet Aerospace Technologies</span>
+      </a>
+
+      <nav class="links" aria-label="Primary">
+        <a data-nav="home" class="active">Home</a>
+        <a data-nav="capabilities">Capabilities</a>
+        <a data-nav="naics">NAICS Codes</a>
+        <a data-nav="contact">Contact</a>
+      </nav>
+
+      <a class="nav-cta" data-nav="contact">Request Briefing</a>
+
+      <button class="navtoggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <i></i><i></i>
+      </button>
+    </header>
+  </div>
+
+  <div class="navmenu" id="navMenu" aria-hidden="true">
+    <a data-nav="home">Home</a>
+    <a data-nav="capabilities">Capabilities</a>
+    <a data-nav="naics">NAICS Codes</a>
+    <a data-nav="contact">Contact</a>
+    <a data-nav="privacy">Privacy Policy</a>
+    <a data-nav="terms">Terms of Use</a>
+  </div>
+
+  <!-- PAGE 1: HOME -->
+  <main class="page active" id="page-home">
+    <section class="hero-panel">
+      <div class="hero-media">
+        <img class="hero-still" src="images/hero-jet.jpg" alt="Fighter jet being refueled above the clouds" fetchpriority="high">
+        <video class="hero-video" id="heroVideo" muted loop playsinline preload="auto" poster="images/hero-jet.jpg" aria-hidden="true">
+          <source src="images/hero-jet.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-body">
+        <h1>Supporting the Warfighter</h1>
+        <div class="hero-codes">
+          <span>CAGE Code: <b>10RN1</b></span>
+          <span>UEI: <b>QBDNEJ5L2Y15</b></span>
+          <span>D.U.N.S.: <b>13-630-4021</b></span>
+          <span>Ownership: <b>Pending MBE</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="mission-block">
+      <div class="wrap">
+        <div class="mission-inner">
+          <span class="kick"><span class="dot"></span>Mission</span>
+          <p>
+            Scarlet Aerospace Technologies focuses on mechanical and aerospace design,
+            simulation analysis, localized production, and defense supply-chain solutions.
+            This includes supporting government and commercial customers through integrated
+            technical services and specialized component sourcing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="loc-seamless" aria-label="Location">
+      <span class="loc-inline">
+        <span class="pin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/>
+            <circle cx="12" cy="10" r="2.6"/>
+          </svg>
+        </span>
+        Dayton, OH · <b>United States</b>
+      </span>
+    </section>
+
+    <section class="closing-band">
+      <img src="images/jet-sky.jpg" alt="Fighter jet flying above the clouds" loading="lazy">
+      <div class="wrap">
+        <h2 class="redact-h" data-redact><span class="ink">Ready when you are.</span><span class="redact"></span></h2>
+        <div class="acts">
+          <a class="btn" data-nav="naics"><span class="lbl">NAICS Codes</span></a>
+          <a class="btn solid" data-nav="contact"><span class="lbl">Contact</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 2: CAPABILITIES -->
+  <main class="page" id="page-capabilities">
+    <section class="page-hero center">
+      <img src="images/jet-carrier.jpg" alt="Fighter jet on carrier deck">
+      <div class="wrap">
+        <h2 class="redact-h" data-redact><span class="ink">Capabilities</span><span class="redact"></span></h2>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="kick"><span class="dot"></span>What we do</span>
+          <h2 class="redact-h" data-redact><span class="ink">Engineering, manufacturing, and defense supply.</span><span class="redact"></span></h2>
+          <p>Scarlet Aerospace Technologies delivers integrated engineering, manufacturing, and defense supply capabilities within a single organization, aligning technical services and specialized component sourcing with federal procurement and defense supply-chain requirements so that government and commercial customers receive responsive, compliant support from concept through production.</p>
+        </div>
+
+        <div class="accolades-wrap">
+          <div class="accolades" aria-label="Registrations and certifications">
+            <div class="acc primary"><span class="mark" aria-hidden="true"></span>HUBZone Certified</div>
+            <div class="acc"><span class="mark" aria-hidden="true"></span>DLA Registered</div>
+            <div class="acc"><span class="mark" aria-hidden="true"></span>NECO Registered</div>
+            <div class="acc"><span class="mark" aria-hidden="true"></span>SAM Registered</div>
+            <div class="acc"><span class="mark" aria-hidden="true"></span>U.S. Manufactured</div>
+          </div>
+          <div class="hubzone-badge">
+            <img src="images/SBA-hubzone.jpg" alt="SBA HUBZone Certified">
+          </div>
+        </div>
+
+        <div class="cap-list" style="margin-top:clamp(44px,6vh,72px)">
+          <article class="cap-row">
+            <div class="cap-tx">
+              <h3>Engineering &amp; Design</h3>
+              <p>Professional mechanical and aerospace engineering, design consulting, and simulation analysis supported by applicable industry standards, with workflow proficiency across SolidWorks, Creo, NX, and Onshape to move specialized requirements from concept and analysis through manufacturable design with speed, accuracy, and traceability.</p>
+              <div class="tags">
+                <span class="chip">Mechanical Engineering</span>
+                <span class="chip">Aerospace Engineering</span>
+                <span class="chip">Simulation Analysis</span>
+                <span class="chip">SolidWorks</span>
+                <span class="chip">Creo</span>
+                <span class="chip">NX</span>
+                <span class="chip">Onshape</span>
+              </div>
+            </div>
+            <div class="cap-media">
+              <img src="images/jet-desert.jpg" alt="Aerospace engineering and design" loading="lazy">
+            </div>
+          </article>
+
+          <article class="cap-row rev">
+            <div class="cap-tx">
+              <h3>Manufacturing &amp; Production</h3>
+              <p>Localized manufacturing and production support emphasizing quality, process compliance, and reliable execution, structured to reduce supply-chain risk and shorten lead times while maintaining consistent workmanship and documentation across both prototype and production builds.</p>
+              <div class="tags">
+                <span class="chip">Localized Manufacturing</span>
+                <span class="chip">Production Support</span>
+                <span class="chip">Quality Control</span>
+                <span class="chip">Process Compliance</span>
+                <span class="chip">Reliable Execution</span>
+              </div>
+            </div>
+            <div class="cap-media">
+              <img src="images/cnc-machining.jpg" alt="CNC machining and localized manufacturing" loading="lazy">
+            </div>
+          </article>
+
+          <article class="cap-row">
+            <div class="cap-tx">
+              <h3>Defense &amp; Government Supply</h3>
+              <p>Compliance for federal contract eligibility in the supply of fasteners, hardware, and specialized components aligned with government procurement and defense supply-chain requirements, including familiarity with military hardware specifications, sourcing channels, and documentation practices that support contracting officers and prime contractors.</p>
+              <div class="tags">
+                <span class="chip">Fasteners</span>
+                <span class="chip">Hardware</span>
+                <span class="chip">Specialized Components</span>
+                <span class="chip">Federal Contract Eligibility</span>
+                <span class="chip">Government Procurement</span>
+              </div>
+            </div>
+            <div class="cap-media">
+              <img src="images/aircraft-parts.jpg" alt="Machined aerospace parts and fasteners" loading="lazy">
+            </div>
+          </article>
+        </div>
+
+        <div class="sec-head center" style="margin-top:clamp(50px,7vh,90px)">
+          <span class="kick"><span class="dot"></span>Operating approach</span>
+          <h2 class="redact-h" data-redact><span class="ink">Integrated solutions and procurement readiness.</span><span class="redact"></span></h2>
+        </div>
+
+        <div class="diff-grid">
+          <div class="diff-item">
+            <span class="num">01</span>
+            <h4>Integrated Solutions</h4>
+            <p>Engineering, manufacturing, and supply capabilities housed within a single organization, eliminating handoffs between disciplines.</p>
+          </div>
+          <div class="diff-item">
+            <span class="num">02</span>
+            <h4>Domestic Supply Chain</h4>
+            <p>Localized manufacturing and sourcing that supports U.S. industrial capacity and reduces dependence on fragile overseas links.</p>
+          </div>
+          <div class="diff-item">
+            <span class="num">03</span>
+            <h4>Technical Approach</h4>
+            <p>Design and simulation-driven problem solving applied to specialized requirements, from initial concept through verification.</p>
+          </div>
+          <div class="diff-item">
+            <span class="num">04</span>
+            <h4>Procurement Readiness</h4>
+            <p>HUBZone certification, DLA registration, and NECO registration supporting federal contracting opportunities and teaming arrangements.</p>
+          </div>
+          <div class="diff-item">
+            <span class="num">05</span>
+            <h4>Defense Market Focus</h4>
+            <p>Familiarity with military hardware, fastener requirements, and government supply channels across defense and federal programs.</p>
+          </div>
+          <div class="diff-item">
+            <span class="num">06</span>
+            <h4>Responsive Support</h4>
+            <p>Flexible sourcing and manufacturing solutions tailored to customer requirements, timelines, and operational constraints.</p>
+          </div>
+        </div>
+
+        <div class="img-duo">
+          <div class="tile">
+            <img src="images/hanger-jet.jpg" alt="Aircraft inside maintenance hangar" loading="lazy">
+            <span class="cap">Hangar &amp; Production Support</span>
+          </div>
+          <div class="tile">
+            <img src="images/jet-ground.jpg" alt="Flight line with ground crew" loading="lazy">
+            <span class="cap">Ground Operations</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 3: NAICS CODES -->
+  <main class="page" id="page-naics">
+    <section class="page-hero center">
+      <img src="images/aircraft-parts.jpg" alt="Machined aerospace components">
+      <div class="wrap">
+        <h2 class="redact-h" data-redact><span class="ink">NAICS Codes</span><span class="redact"></span></h2>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="kick"><span class="dot"></span>Procurement classifications</span>
+          <h2 class="redact-h" data-redact><span class="ink">NAICS codes supporting federal contracting.</span><span class="redact"></span></h2>
+          <p>The classifications below reflect the engineering, machining, metal manufacturing, aircraft parts, and fastener manufacturing services Scarlet Aerospace Technologies provides to federal, defense, and commercial customers. Filter by code or keyword to locate the classifications relevant to your solicitation, capability statement, or teaming request.</p>
+        </div>
+
+        <div class="naics-toolbar">
+          <div class="naics-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M16.5 16.5L21 21"></path>
+            </svg>
+            <input id="naicsSearch" type="search" placeholder="Filter by code or keyword…" aria-label="Filter NAICS codes">
+          </div>
+          <span class="naics-count" id="naicsCount">— codes</span>
+        </div>
+
+        <table class="naics-table" id="naicsTable" aria-label="NAICS codes">
+          <thead>
+            <tr>
+              <th scope="col">Code</th>
+              <th scope="col">Title</th>
+              <th scope="col">Description</th>
+            </tr>
+          </thead>
+          <tbody id="naicsBody"></tbody>
+        </table>
+
+        <p class="naics-note" style="margin-left:auto;margin-right:auto;text-align:center">
+          NAICS classifications are provided for procurement reference and are reviewed periodically to reflect current service offerings. Small-business size standards, set-aside eligibility, and registration status are determined by the applicable contracting authority and the System for Award Management (SAM); please contact us for current registration details, capability statements, and teaming documentation.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 4: CONTACT -->
+  <main class="page" id="page-contact">
+    <section class="page-hero center">
+      <img src="images/jet-ground.jpg" alt="Fighter jet on flight line with ground crew">
+      <div class="wrap">
+        <h2 class="redact-h" data-redact><span class="ink">Contact</span><span class="redact"></span></h2>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="wrap">
+        <div class="sec-head center">
+          <span class="kick"><span class="dot"></span>Contact</span>
+          <h2 class="redact-h" data-redact><span class="ink">Reach the team directly.</span><span class="redact"></span></h2>
+          <p>For procurement, engineering, manufacturing, and supply inquiries, contact Scarlet Aerospace Technologies by phone or email.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-direct">
+            <div class="direct-block">
+              <span class="k">Phone</span>
+              <div class="v"><a href="tel:+16148864429">614-886-4429</a></div>
+              <p class="direct-note">Corporate line · Monday–Friday, 08:00–17:00 ET</p>
+            </div>
+
+            <div class="direct-block">
+              <span class="k">Email</span>
+              <div class="v"><a href="mailto:william.sipes@scarletaerospacetechnologies.com">william.sipes@scarletaerospacetechnologies.com</a></div>
+              <p class="direct-note">Procurement, capability statements, and teaming requests</p>
+            </div>
+          </div>
+
+          <aside class="contact-side">
+            <div class="contact-photo">
+              <img src="images/jet-closeup.jpg" alt="Pilot seated in cockpit" loading="lazy">
+            </div>
+            <div class="contact-info">
+              <div class="ci-block">
+                <span class="k">Location</span>
+                <span class="v">Dayton, OH · United States</span>
+              </div>
+              <div class="ci-block">
+                <span class="k">Hours</span>
+                <span class="v">Monday–Friday · 08:00–17:00 ET</span>
+              </div>
+              <div class="ci-block">
+                <span class="k">CAGE Code</span>
+                <span class="v">10RN1</span>
+              </div>
+              <div class="ci-block">
+                <span class="k">UEI</span>
+                <span class="v">QBDNEJ5L2Y15</span>
+              </div>
+              <div class="ci-block">
+                <span class="k">D.U.N.S.</span>
+                <span class="v">13-630-4021</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 5: PRIVACY POLICY -->
+  <main class="page" id="page-privacy">
+    <section class="page-hero">
+      <img src="images/jet-morning.jpg" alt="Fighter jet at dawn">
+      <div class="wrap">
+        <h2 class="redact-h" data-redact><span class="ink">Privacy Policy</span><span class="redact"></span></h2>
+      </div>
+    </section>
+
+    <section class="legal-page">
+      <div class="wrap">
+        <div class="legal-body">
+          <p class="legal-meta">Effective Date: January 1, 2025 · Scarlet Aerospace Technologies, LLC</p>
+
+          <h3>1. Scope</h3>
+          <p>This Privacy Policy describes how Scarlet Aerospace Technologies, LLC (“Scarlet Aerospace,” “the Company,” “we,” “us,” or “our”) collects, uses, discloses, and safeguards information obtained through this website. This policy applies solely to information collected through this website and does not apply to information collected offline or through third-party websites.</p>
+
+          <h3>2. Information We Collect</h3>
+          <p>We collect information in two ways:</p>
+          <ul>
+            <li><strong>Information you provide voluntarily.</strong> When you contact us by email or telephone, we may receive your name, organization, email address, telephone number, and the content of your message.</li>
+            <li><strong>Information collected automatically.</strong> Standard server logs may record IP address, browser type, operating system, referring URL, pages visited, and timestamps. This data is used for site administration, security monitoring, and aggregate usage analysis.</li>
+          </ul>
+
+          <h3>3. Cookies and Similar Technologies</h3>
+          <p>This website may use essential cookies or local storage strictly to maintain basic site functionality. We do not use third-party advertising trackers. You may disable cookies in your browser settings; however, certain site features may not function properly.</p>
+
+          <h3>4. How We Use Information</h3>
+          <p>Information collected is used to respond to inquiries, provide requested products or services, support procurement and contracting activities, comply with legal and regulatory obligations, maintain site security, and improve site content and navigation. We do not sell or rent personal information to third parties.</p>
+
+          <h3>5. Disclosure of Information</h3>
+          <p>We may disclose information to service providers acting on our behalf under confidentiality obligations, to government agencies where required by law or for lawful procurement purposes, and to professional advisors where necessary to protect the Company’s legal rights. Any disclosure is limited to the minimum information necessary for the stated purpose.</p>
+
+          <h3>6. Data Security</h3>
+          <p>We maintain administrative, technical, and physical safeguards designed to protect information against unauthorized access, loss, misuse, or alteration. No method of transmission over the internet is completely secure; absolute security cannot be guaranteed.</p>
+
+          <h3>7. Data Retention</h3>
+          <p>Information is retained only as long as necessary for the purposes described in this policy, or as required by applicable federal and state law, including records-retention obligations associated with federal contracting.</p>
+
+          <h3>8. Children’s Privacy</h3>
+          <p>This website is not directed to children under 13 years of age. We do not knowingly collect personal information from children. If you believe a child has submitted information, please contact us so that we may delete it.</p>
+
+          <h3>9. Your Choices</h3>
+          <p>You may request access to, correction of, or deletion of personal information you have provided, subject to applicable law and contractual obligations. To make a request, contact us using the information on the Contact page.</p>
+
+          <h3>10. Changes to This Policy</h3>
+          <p>We may update this Privacy Policy periodically. The Effective Date at the top of this page reflects the most recent revision. Continued use of this website after changes are posted constitutes acceptance of the revised policy.</p>
+
+          <h3>11. Contact</h3>
+          <p>Questions regarding this Privacy Policy may be directed to Scarlet Aerospace Technologies, LLC, Dayton, OH, United States, or by email to william.sipes@scarletaerospacetechnologies.com.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PAGE 6: TERMS OF USE -->
+  <main class="page" id="page-terms">
+    <section class="page-hero">
+      <img src="images/jet-dusk.jpg" alt="Fighter jet on runway at dusk">
+      <div class="wrap">
+        <h2 class="redact-h" data-redact><span class="ink">Terms of Use</span><span class="redact"></span></h2>
+      </div>
+    </section>
+
+    <section class="legal-page">
+      <div class="wrap">
+        <div class="legal-body">
+          <p class="legal-meta">Effective Date: January 1, 2025 · Scarlet Aerospace Technologies, LLC</p>
+
+          <h3>1. Acceptance of Terms</h3>
+          <p>By accessing or using this website, you agree to be bound by these Terms of Use and all applicable laws and regulations. If you do not agree to these terms, you should not use this website.</p>
+
+          <h3>2. Permitted Use</h3>
+          <p>This website is provided for informational and procurement-reference purposes. You may view, download, and print material from this site for legitimate business or governmental evaluation, provided you do not remove proprietary notices or modify the material. Commercial redistribution or resale of site content is prohibited without written permission.</p>
+
+          <h3>3. Intellectual Property</h3>
+          <p>All content on this website, including text, graphics, logos, images, and layout, is the property of Scarlet Aerospace Technologies, LLC or its licensors and is protected by copyright, trademark, and other applicable laws. The Scarlet Aerospace name, logo, and related marks may not be used without prior written consent.</p>
+
+          <h3>4. Accuracy of Information</h3>
+          <p>We strive to provide accurate and current information; however, specifications, capabilities, availability, and classifications are subject to change without notice. Content on this website does not constitute a binding offer, quotation, or contract. All procurement transactions are governed by separately executed agreements.</p>
+
+          <h3>5. Export Control and ITAR/EAR Compliance</h3>
+          <p>Products, technical data, and services referenced on this website may be controlled under the International Traffic in Arms Regulations (ITAR) and/or the Export Administration Regulations (EAR). You agree not to access, download, or transmit any controlled content in violation of U.S. export control law. Diversion contrary to U.S. law is prohibited.</p>
+
+          <h3>6. Third-Party Links</h3>
+          <p>This website may link to third-party sites. Such links are provided for convenience only, and Scarlet Aerospace Technologies, LLC does not endorse, control, or assume responsibility for the content, accuracy, or privacy practices of any linked site.</p>
+
+          <h3>7. Disclaimer of Warranties</h3>
+          <p>This website and all content are provided “as is” and “as available” without warranties of any kind, express or implied, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the site will be uninterrupted, error-free, or free of harmful components.</p>
+
+          <h3>8. Limitation of Liability</h3>
+          <p>To the fullest extent permitted by law, Scarlet Aerospace Technologies, LLC shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use this website, including loss of data or business interruption, even if advised of the possibility of such damages.</p>
+
+          <h3>9. Indemnification</h3>
+          <p>You agree to indemnify and hold harmless Scarlet Aerospace Technologies, LLC and its members, managers, employees, and agents from any claims, damages, or expenses arising from your misuse of this website or violation of these Terms of Use.</p>
+
+          <h3>10. Governing Law</h3>
+          <p>These Terms of Use are governed by the laws of the State of Ohio, United States, without regard to conflict-of-law principles. Any dispute arising from these terms or use of this website shall be brought exclusively in the state or federal courts located in Ohio.</p>
+
+          <h3>11. Modifications</h3>
+          <p>We reserve the right to revise these Terms of Use at any time. The Effective Date reflects the most recent revision. Continued use of the website after modifications constitutes acceptance of the revised terms.</p>
+
+          <h3>12. Contact</h3>
+          <p>Questions regarding these Terms of Use may be directed to Scarlet Aerospace Technologies, LLC, Dayton, OH, United States, or by email to william.sipes@scarletaerospacetechnologies.com.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <div class="fb-lock">
+            <span class="logo-slot">
+              <img src="images/logo.jpg" alt="Scarlet Aerospace Technologies logo">
+            </span>
+            <span class="fb-name">Scarlet Aerospace Technologies</span>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h5>Company</h5>
+          <a data-nav="home">Home</a>
+          <a data-nav="capabilities">Capabilities</a>
+          <a data-nav="naics">NAICS Codes</a>
+          <a data-nav="contact">Contact</a>
+        </div>
+
+        <div class="foot-col">
+          <h5>Capabilities</h5>
+          <a data-nav="capabilities">Engineering &amp; Design</a>
+          <a data-nav="capabilities">Manufacturing &amp; Production</a>
+          <a data-nav="capabilities">Defense &amp; Government Supply</a>
+          <a data-nav="capabilities">Integrated Solutions</a>
+        </div>
+
+        <div class="foot-col">
+          <h5>Procurement</h5>
+          <a data-nav="naics">NAICS Codes</a>
+          <a data-nav="contact">Capability Statement</a>
+        </div>
+      </div>
+
+      <div class="foot-legal">
+        <div class="legal-grid">
+          <div class="legal-block">
+            <h6>Legal Entity</h6>
+            <p>
+              <b>Scarlet Aerospace Technologies, LLC</b> is a limited liability company organized under the laws of the State of Ohio,
+              United States. The company is registered to conduct business as a domestic limited liability company and is
+              wholly owned by its members. All references to “Scarlet Aerospace Technologies,” “the Company,” “we,” “us,”
+              or “our” refer to Scarlet Aerospace Technologies, LLC.
+            </p>
+          </div>
+          <div class="legal-block">
+            <h6>Limitation &amp; Notices</h6>
+            <p>
+              The information on this website is provided for general informational and procurement-reference purposes only and does not
+              constitute an offer, solicitation, or contract. Product specifications, configurations, and availability are subject to
+              change without notice and may be subject to export-control and U.S. government approval requirements. All trademarks,
+              logos, and marks are the property of their respective owners. Unauthorized use is prohibited.
+            </p>
+          </div>
+          <div class="legal-block">
+            <h6>Export &amp; Compliance</h6>
+            <p>
+              Products and technical data offered by Scarlet Aerospace Technologies, LLC may be controlled under the
+              International Traffic in Arms Regulations (ITAR) and/or the Export Administration Regulations (EAR). Diversion contrary
+              to U.S. law is prohibited. U.S. manufacturing origin applies to covered systems as stated in applicable product documentation.
+            </p>
+          </div>
+        </div>
+
+        <div class="legal-bar">
+          <span>© <span id="year"></span> Scarlet Aerospace Technologies, LLC. All rights reserved.</span>
+          <span class="links-inline">
+            <a data-nav="privacy">Privacy Policy</a>
+            <a data-nav="terms">Terms of Use</a>
+            <a data-nav="naics">NAICS</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function(){
+  "use strict";
+
+  const pages = {
+    home:         document.getElementById('page-home'),
+    capabilities: document.getElementById('page-capabilities'),
+    naics:        document.getElementById('page-naics'),
+    contact:      document.getElementById('page-contact'),
+    privacy:      document.getElementById('page-privacy'),
+    terms:        document.getElementById('page-terms')
+  };
+  const titles = {
+    home:         'SCARLET AEROSPACE TECHNOLOGIES',
+    capabilities: 'Capabilities | Scarlet Aerospace Technologies',
+    naics:        'NAICS Codes | Scarlet Aerospace Technologies',
+    contact:      'Contact | Scarlet Aerospace Technologies',
+    privacy:      'Privacy Policy | Scarlet Aerospace Technologies',
+    terms:        'Terms of Use | Scarlet Aerospace Technologies'
+  };
+
+  function closeMenu(){
+    document.body.classList.remove('menu-open');
+    const t = document.getElementById('navToggle');
+    if (t) t.setAttribute('aria-expanded','false');
+  }
+
+  function revealRedactions(root){
+    const bars = root.querySelectorAll('.redact-h');
+    bars.forEach((el, i)=>{
+      el.classList.remove('go');
+      void el.offsetWidth;
+      setTimeout(()=>el.classList.add('go'), 90 + i*140);
+    });
+  }
+
+  function show(name){
+    const target = pages[name] ? name : 'home';
+    Object.values(pages).forEach(p => p && p.classList.remove('active'));
+    pages[target].classList.add('active');
+    document.title = titles[target] || titles.home;
+    document.querySelectorAll('.links [data-nav]').forEach(a=>{
+      a.classList.toggle('active', a.dataset.nav === target);
+    });
+    closeMenu();
+    window.scrollTo(0, 0);
+    requestAnimationFrame(()=>revealRedactions(pages[target]));
+  }
+
+  document.querySelectorAll('[data-nav]').forEach(el=>{
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      show(this.dataset.nav);
+    });
+  });
+
+  const toggle = document.getElementById('navToggle');
+  if (toggle){
+    toggle.addEventListener('click', function(){
+      const open = document.body.classList.toggle('menu-open');
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* Hero MP4: hold still 4s, fade in, loop, fade back */
+  (function(){
+    const heroVideo = document.getElementById('heroVideo');
+    if (!heroVideo) return;
+    const HOLD_MS = 4000;
+    let holdTimer = null;
+
+    function tryPlay(){
+      heroVideo.muted = true;
+      const p = heroVideo.play();
+      if (p && p.catch) p.catch(()=>{});
+    }
+    function startVideo(){
+      heroVideo.classList.add('on');
+      tryPlay();
+    }
+
+    holdTimer = setTimeout(startVideo, HOLD_MS);
+
+    heroVideo.addEventListener('ended', function(){
+      heroVideo.classList.remove('on');
+      holdTimer = setTimeout(startVideo, HOLD_MS);
+    });
+
+    heroVideo.addEventListener('timeupdate', function(){
+      if (!heroVideo.duration || isNaN(heroVideo.duration)) return;
+      const remaining = heroVideo.duration - heroVideo.currentTime;
+      if (remaining < 0.35) {
+        heroVideo.classList.remove('on');
+      }
+    });
+
+    heroVideo.addEventListener('error', function(){
+      clearTimeout(holdTimer);
+      heroVideo.classList.remove('on');
+    });
+  })();
+
+  /* NAICS data */
+  const NAICS = [
+    { code:'541330', title:'Engineering Services', primary:true,
+      desc:'Professional mechanical and aerospace engineering, design consulting, and simulation analysis supported by applicable industry standards for government and commercial programs.' },
+    { code:'541715', title:'Engineering R&D',
+      desc:'Research and development in engineering, including design and simulation-driven problem solving for specialized requirements and prototype development.' },
+    { code:'332710', title:'Machine Shop',
+      desc:'Precision machining and production support emphasizing quality, process compliance, and reliable execution across prototype and production quantities.' },
+    { code:'332999', title:'Miscellaneous Metal Manufacturing',
+      desc:'Manufacture of specialized metal components and hardware supporting localized production, domestic supply chains, and defense supply requirements.' },
+    { code:'336413', title:'Aircraft Parts Manufacturing',
+      desc:'Manufacture of aircraft parts and components for defense, government, and aerospace applications, aligned with military hardware specifications and documentation practices.' },
+    { code:'332722', title:'Fastener Manufacturing',
+      desc:'Manufacture of fasteners and hardware aligned with military requirements and government supply channels, including specialized component sourcing for federal contracts.' }
+  ];
+
+  const tbody = document.getElementById('naicsBody');
+  const countEl = document.getElementById('naicsCount');
+  const searchEl = document.getElementById('naicsSearch');
+
+  function renderNaics(filter){
+    if (!tbody) return;
+    const q = (filter || '').trim().toLowerCase();
+    const rows = NAICS.filter(r =>
+      !q || r.code.includes(q) || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q)
+    );
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td class="code">${r.code}</td>
+        <td class="title">${r.title}${r.primary ? '<span class="primary-tag">Primary</span>' : ''}</td>
+        <td>${r.desc}</td>
+      </tr>
+    `).join('');
+    if (countEl) countEl.textContent = rows.length + (rows.length === 1 ? ' code' : ' codes');
+  }
+
+  if (searchEl){
+    searchEl.addEventListener('input', () => renderNaics(searchEl.value));
+  }
+  renderNaics('');
+
+  requestAnimationFrame(()=>revealRedactions(pages.home));
+})();
+</script>
+</body>
+</html>
